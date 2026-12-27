@@ -7,6 +7,7 @@ import { useState } from "react";
 import axios from "axios";
 import { signIn } from "next-auth/react";
 import useError, { getErrorMessage } from "@/lib/error";
+import useLoading from "@/lib/loading";
 
 interface NewUser {
   name: string;
@@ -24,7 +25,7 @@ export default function SignUpForm() {
   });
 
   const { error, setError } = useError();
-  const [loading, setLoading] = useState<boolean>(false);
+  const { loading, setLoading } = useLoading();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;

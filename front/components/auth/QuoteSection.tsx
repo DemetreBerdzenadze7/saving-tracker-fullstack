@@ -21,7 +21,7 @@ export default function QuoteSection({ quote, author }: QuoteSectionProps) {
         &quot;{quote}&quot;
       </p>
       <p className="absolute bottom-10 left-10 text-title font-semibold opacity-80">
-        – {author}
+        — {author}
       </p>
     </section>
   );

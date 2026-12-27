@@ -7,6 +7,7 @@ import SubmitButton from "./SubmitButton";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import useError from "@/lib/error";
+import useLoading from "@/lib/loading";
 
 interface UserCredentials {
   email: string;
@@ -20,7 +21,7 @@ export default function SignInForm() {
   });
 
   const { error, setError } = useError();
-  const [loading, setLoading] = useState<boolean>(false);
+  const { loading, setLoading } = useLoading();
   const router = useRouter();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
