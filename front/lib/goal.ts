@@ -1,7 +1,7 @@
 import type { Goal } from "@/types/goal";
 
 export const getGoalPercent = (goal: Goal) =>
-  Math.min(Math.round((goal.savedAmount / goal.targetAmount) * 100), 100);
+  Math.min(Math.floor((goal.savedAmount * 100) / goal.targetAmount), 100);
 
 export const FILTER_OPTIONS = [
   { value: "all", label: "All goals" },

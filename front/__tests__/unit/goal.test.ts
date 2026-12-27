@@ -38,6 +38,17 @@ describe("getGoalPercent", () => {
     expect(getGoalPercent(createGoal({ savedAmount: 0 }))).toBe(0);
   });
 
+  it("shows 100 only when the goal is complete", () => {
+    expect(getGoalPercent(createGoal({ savedAmount: 996 }))).toBe(99);
+    expect(getGoalPercent(createGoal({ savedAmount: 1000 }))).toBe(100);
+  });
+
+  it("keeps whole percents exact", () => {
+    expect(
+      getGoalPercent(createGoal({ savedAmount: 57, targetAmount: 100 })),
+    ).toBe(57);
+  });
+
   it("is never more than 100", () => {
     expect(getGoalPercent(createGoal({ savedAmount: 1500 }))).toBe(100);
   });
