@@ -1,26 +1,60 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Design tokens from Figma: Tailwind generates classes from these (bg-primary, text-muted, rounded-card, tablet:, desktop:...) */
+@theme {
+  /* colors */
+  --color-background: #101010;
+  --color-surface: #1f1f1f;
+  --color-field: #313131;
+  --color-field-border: #676767;
+  --color-foreground: #ffffff;
+  --color-muted: #b7b7b7;
+  --color-primary: #ff5722;
+  --color-primary-dark: #b92b09;
+  --color-error: #ef4444;
+  --color-border-light: rgb(255 255 255 / 0.3);
+
+  /* fonts */
+  --font-sans: var(--font-inter), Arial, Helvetica, sans-serif;
+  --font-display: var(--font-bricolage), Arial, Helvetica, sans-serif;
+
+  /* font sizes (with their line height and letter spacing) */
+  --text-display: 4rem;
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -2px;
+  --text-display-sm: 3rem;
+  --text-display-sm--line-height: 1;
+  --text-display-sm--letter-spacing: -1.5px;
+  --text-heading: 2rem;
+  --text-heading--line-height: 1.2;
+  --text-logo: 1.5rem;
+  --text-logo--line-height: 1.2;
+  --text-logo--letter-spacing: -0.3px;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: -0.3px;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5;
+  --text-body--letter-spacing: -0.3px;
+
+  /* radius */
+  --radius-field: 0.5rem;
+  --radius-card: 1rem;
+
+  /* height of inputs and big buttons */
+  --spacing-field: 3.375rem;
+
+  /* breakpoints: mobile = base styles, then tablet and desktop */
+  --breakpoint-tablet: 48rem;
+  --breakpoint-desktop: 64rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
 }
