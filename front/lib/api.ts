@@ -1,6 +1,6 @@
 import axios from "axios";
 import { getServerSession } from "next-auth";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { option } from "@/app/api/auth/[...nextauth]/option";
 import type { Deposit, Goal } from "@/types/goal";
 
@@ -23,11 +23,21 @@ export async function getGoal(id: string): Promise<Goal> {
 
   if (!session) redirect("/sign-in");
 
-  const response = await axios.get(`${API}/goals/${id}`, {
-    headers: { Authorization: `Bearer ${session.accessToken}` },
-  });
+  try {
+    const response = await axios.get(`${API}/goals/${id}`, {
+      headers: { Authorization: `Bearer ${session.accessToken}` },
+    });
 
-  return response.data;
+    return response.data;
+  } catch (error) {
+    if (axios.isAxiosError(error)) {
+      const status = error.response?.status;
+
+      if (status === 404 || status === 400) notFound();
+    }
+
+    throw error;
+  }
 }
 
 export async function getGoalDeposits(id: string): Promise<Deposit[]> {
