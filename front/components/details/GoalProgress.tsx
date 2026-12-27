@@ -11,12 +11,8 @@ export default function GoalProgress({ goal }: GoalProgressProps) {
   const { targetAmount, savedAmount } = goal;
 
   const percent = getGoalPercent(goal);
-  const isComplete = savedAmount >= targetAmount;
-  const remaining = Math.max(targetAmount - savedAmount, 0);
-
-  let percentColor = "text-primary";
-  if (isComplete) percentColor = "text-success";
-  else if (percent === 0) percentColor = "text-subtle";
+  const remaining = targetAmount - savedAmount;
+  const percentColor = percent === 0 ? "text-subtle" : "text-primary";
 
   return (
     <section className="flex flex-col gap-6 rounded-card border border-border bg-surface p-4 tablet:p-6">
@@ -34,10 +30,7 @@ export default function GoalProgress({ goal }: GoalProgressProps) {
       </div>
 
       <div className="flex flex-col gap-4">
-        <ProgressBar
-          percent={percent}
-          barColor={isComplete ? "bg-success" : "bg-primary"}
-        />
+        <ProgressBar percent={percent} />
         <div className="flex justify-between gap-4 text-small font-medium">
           <div className="flex flex-col gap-1">
             <p>{formatMoney(savedAmount, 2)}</p>
