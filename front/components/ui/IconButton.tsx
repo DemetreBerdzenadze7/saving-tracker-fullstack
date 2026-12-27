@@ -5,6 +5,7 @@ type IconButtonProps = {
   children: React.ReactNode;
   variant?: "primary" | "secondary";
   className?: string;
+  expanded?: boolean;
   onClick?: () => void;
 };
 
@@ -18,12 +19,14 @@ export default function IconButton({
   children,
   variant = "secondary",
   className = "",
+  expanded,
   onClick,
 }: IconButtonProps) {
   return (
     <button
       type="button"
       onClick={onClick}
+      aria-expanded={expanded}
       className={`flex h-12 cursor-pointer items-center justify-center gap-2.5 rounded-full px-5 text-body font-medium whitespace-nowrap transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground ${variants[variant]} ${className}`}
     >
       <Image src={icon} alt="" width={20} height={20} />

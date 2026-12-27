@@ -1,4 +1,13 @@
-import IconButton from "@/components/ui/IconButton";
+"use client";
+
+import { useState } from "react";
+import Dropdown from "@/components/ui/Dropdown";
+import {
+  FILTER_OPTIONS,
+  filterGoals,
+  SORT_OPTIONS,
+  sortGoals,
+} from "@/lib/goal";
 import type { Goal } from "@/types/goal";
 import GoalCard from "./GoalCard";
 
@@ -16,30 +25,45 @@ const cardStyles = [
 ];
 
 export default function GoalsSection({ goals }: GoalsSectionProps) {
+  const [filter, setFilter] = useState("all");
+  const [sort, setSort] = useState("newest");
+
+  const visibleGoals = sortGoals(filterGoals(goals, filter), sort);
+
   const groups: Goal[][] = [];
-  for (let i = 0; i < goals.length; i += CARDS_IN_GROUP) {
-    groups.push(goals.slice(i, i + CARDS_IN_GROUP));
+  for (let i = 0; i < visibleGoals.length; i += CARDS_IN_GROUP) {
+    groups.push(visibleGoals.slice(i, i + CARDS_IN_GROUP));
   }
 
   return (
     <section className="flex flex-col gap-6 pt-5">
       <div className="flex flex-col gap-5 tablet:flex-row tablet:items-center tablet:justify-between">
         <h2 className="text-heading font-bold">Your goals</h2>
-        <div className="flex gap-4">
-          <IconButton
+        <div className="relative flex gap-4">
+          <Dropdown
+            label="Filters"
+            title="Filter by"
             icon="/images/icon-filter.svg"
-            className="flex-1 tablet:flex-none"
-          >
-            Filters
-          </IconButton>
-          <IconButton
+            options={FILTER_OPTIONS}
+            value={filter}
+            onChange={setFilter}
+          />
+          <Dropdown
+            label="Sort by"
+            title="Sort by"
             icon="/images/icon-sort.svg"
-            className="flex-1 tablet:flex-none"
-          >
-            Sort by
-          </IconButton>
+            options={SORT_OPTIONS}
+            value={sort}
+            onChange={setSort}
+          />
         </div>
       </div>
+
+      {goals.length > 0 && visibleGoals.length === 0 && (
+        <p className="py-10 text-center text-body font-medium text-muted">
+          No goals match this filter
+        </p>
+      )}
 
       {groups.map((group, groupIndex) => {
         const tallOnLeft =
