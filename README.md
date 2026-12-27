@@ -20,12 +20,12 @@ A full-stack app for tracking savings goals. Create a goal, add deposits and wat
 | Part     | Technologies                                                      |
 | -------- | ----------------------------------------------------------------- |
 | Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS 4, NextAuth, Axios |
-| Backend  | Node.js, Express 5, MongoDB, Mongoose, JWT, bcrypt, Nodemailer    |
+| Backend  | Node.js, Express 5, MongoDB, Mongoose, JWT, bcrypt, Brevo API     |
 | Testing  | Vitest, React Testing Library, Playwright                         |
 
 ## Getting started
 
-You need Node.js 24, a MongoDB database, and a Gmail account with an [app password](https://support.google.com/accounts/answer/185833) for the password reset emails.
+You need Node.js 24, a MongoDB database, and a [Brevo](https://www.brevo.com) account with a verified sender for the password reset emails.
 
 ### 1. Backend
 
@@ -36,8 +36,8 @@ PORT=8000
 CLIENT_URL=http://localhost:3000
 DB_URL=your-mongodb-connection-string
 JWT_SECRET=your-long-random-string
-EMAIL_USER=your-gmail-address
-EMAIL_PASS=your-gmail-app-password
+EMAIL_USER=your-verified-brevo-sender
+BREVO_API_KEY=your-brevo-api-key
 ```
 
 ```bash
