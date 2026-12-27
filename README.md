@@ -17,11 +17,11 @@ A full-stack app for tracking savings goals. Create a goal, add deposits and wat
 
 ## Tech stack
 
-| Part     | Technologies                                                      |
-| -------- | ----------------------------------------------------------------- |
-| Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS 4, NextAuth, Axios |
-| Backend  | Node.js, Express 5, MongoDB, Mongoose, JWT, bcrypt, Brevo API     |
-| Testing  | Vitest, React Testing Library, Playwright                         |
+| Part     | Technologies                                                                       |
+| -------- | ---------------------------------------------------------------------------------- |
+| Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS 4, NextAuth, Axios, React Hook Form |
+| Backend  | Node.js, Express 5, MongoDB, Mongoose, JWT, bcrypt, Brevo API                      |
+| Testing  | Vitest, React Testing Library, Playwright                                          |
 
 ## Getting started
 
