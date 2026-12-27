@@ -1,6 +1,12 @@
 import Deposit from "../models/depositModel.js";
 import Goal from "../models/goalModel.js";
 
+const getAllDeposits = async (req, res) => {
+  const deposits = await Deposit.find({ userId: req.user.id });
+
+  res.json(deposits);
+};
+
 const getDeposits = async (req, res) => {
   const { goalId } = req.params;
 
@@ -34,4 +40,4 @@ const createDeposit = async (req, res) => {
   res.status(201).json({ newDeposit, message: "Deposit added!" });
 };
 
-export { getDeposits, createDeposit };
+export { getAllDeposits, getDeposits, createDeposit };

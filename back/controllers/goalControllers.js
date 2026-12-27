@@ -5,10 +5,22 @@ const goalNotFound = (res) => {
   res.status(404).json({ message: "Goal not found!" });
 };
 
+const getSavedAmount = (deposits) =>
+  deposits.reduce((sum, deposit) => sum + deposit.amount, 0);
+
 const getGoals = async (req, res) => {
   const goals = await Goal.find({ userId: req.user.id });
+  const deposits = await Deposit.find({ userId: req.user.id });
 
-  res.json(goals);
+  const goalsWithSaved = goals.map((goal) => {
+    const goalDeposits = deposits.filter(
+      (deposit) => deposit.goalId.toString() === goal._id.toString(),
+    );
+
+    return { ...goal.toObject(), savedAmount: getSavedAmount(goalDeposits) };
+  });
+
+  res.json(goalsWithSaved);
 };
 
 const getOneGoal = async (req, res) => {
@@ -18,7 +30,9 @@ const getOneGoal = async (req, res) => {
 
   if (!goal) return goalNotFound(res);
 
-  res.json(goal);
+  const deposits = await Deposit.find({ goalId: id });
+
+  res.json({ ...goal.toObject(), savedAmount: getSavedAmount(deposits) });
 };
 
 const createGoals = async (req, res) => {
