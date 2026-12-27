@@ -19,7 +19,6 @@ export default function DateField({
         {label}
       </label>
       <div className="relative">
-        {/* the browser's own calendar button is invisible and covers the whole field, so a click anywhere opens it */}
         <input
           id={name}
           name={name}

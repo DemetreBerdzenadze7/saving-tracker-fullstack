@@ -6,14 +6,12 @@ type MonthlyDepositsProps = {
 };
 
 export default function MonthlyDeposits({ deposits }: MonthlyDepositsProps) {
-  // the biggest month is a full height bar, the others are compared to it
   const maxAmount = Math.max(...deposits.map((deposit) => deposit.amount), 1);
 
   return (
     <section className="flex flex-col gap-5 rounded-card border border-border bg-surface p-4 tablet:p-5">
       <h2 className="text-title font-semibold">Monthly deposits</h2>
 
-      {/* last 6 months on mobile and tablet, all 12 on desktop */}
       <ul className="flex gap-2 tablet:gap-4 desktop:gap-5">
         {deposits.map(({ month, amount }, index) => (
           <li

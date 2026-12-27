@@ -23,7 +23,6 @@ async function getDeposits(): Promise<Deposit[]> {
   return response.data;
 }
 
-// waits for the data, so it must be inside <Suspense>
 async function HomeData() {
   const goals = await getGoals();
   const deposits = await getDeposits();

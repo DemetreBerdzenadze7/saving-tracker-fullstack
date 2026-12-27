@@ -8,7 +8,6 @@ type GoalsSectionProps = {
 
 const CARDS_IN_GROUP = 4;
 
-// place of each card in a group: wide, small, small, tall
 const cardStyles = [
   "min-h-60 tablet:col-span-2",
   "min-h-50 tablet:min-h-60",
@@ -43,7 +42,6 @@ export default function GoalsSection({ goals }: GoalsSectionProps) {
       </div>
 
       {groups.map((group, groupIndex) => {
-        // on desktop the tall card is on the right, in every second group on the left
         const tallOnLeft =
           groupIndex % 2 === 1 && group.length === CARDS_IN_GROUP;
 

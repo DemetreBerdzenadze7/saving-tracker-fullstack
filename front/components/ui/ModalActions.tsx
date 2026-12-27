@@ -10,7 +10,6 @@ type ModalActionsProps = {
 const buttonStyles =
   "flex h-12 cursor-pointer items-center justify-center gap-2.5 rounded-full px-5 text-body font-medium transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground disabled:cursor-wait disabled:opacity-70";
 
-// Cancel and submit buttons at the bottom of a modal form
 export default function ModalActions({
   children,
   loading = false,

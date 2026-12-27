@@ -4,11 +4,8 @@ import { redirect } from "next/navigation";
 import { option } from "@/app/api/auth/[...nextauth]/option";
 import type { Deposit, Goal } from "@/types/goal";
 
-// these functions work only in server components, because of getServerSession
-
 const API = process.env.NEXT_PUBLIC_API_URL;
 
-// all goals of the logged in user
 export async function getGoals(): Promise<Goal[]> {
   const session = await getServerSession(option);
 
@@ -21,7 +18,6 @@ export async function getGoals(): Promise<Goal[]> {
   return response.data;
 }
 
-// one goal, for the details page
 export async function getGoal(id: string): Promise<Goal> {
   const session = await getServerSession(option);
 
@@ -34,7 +30,6 @@ export async function getGoal(id: string): Promise<Goal> {
   return response.data;
 }
 
-// deposits of one goal, for the details page
 export async function getGoalDeposits(id: string): Promise<Deposit[]> {
   const session = await getServerSession(option);
 

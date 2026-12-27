@@ -1,4 +1,3 @@
-// email apps don't support normal CSS files, so all styles are inline
 const otpEmailTemplate = (otpCode) => `
 <div style="background-color: #101010; padding: 40px 16px; font-family: Arial, Helvetica, sans-serif;">
   <div style="max-width: 480px; margin: 0 auto; background-color: #1f1f1f; border: 1px solid #3c3b40; border-radius: 16px; overflow: hidden;">

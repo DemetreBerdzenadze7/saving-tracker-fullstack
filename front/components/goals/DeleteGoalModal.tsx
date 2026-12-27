@@ -36,7 +36,6 @@ export default function DeleteGoalModal({
       });
 
       onClose();
-      // replace, not push: the Back button must not return to the deleted goal
       router.replace("/");
       router.refresh();
     } catch (error) {

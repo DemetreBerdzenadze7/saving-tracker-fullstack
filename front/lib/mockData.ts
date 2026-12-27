@@ -1,6 +1,5 @@
 import type { Deposit, Goal } from "@/types/goal";
 
-// fake data from the design for the details page, replace it with the data from the backend
 export const mockGoal: Goal = {
   _id: "1",
   name: "MacBook Pro M4",

@@ -7,7 +7,6 @@ export default function Navbar() {
     <header className="border-b border-surface">
       <div className="mx-auto flex h-18 w-full max-w-360 items-center justify-between px-4 tablet:h-20 tablet:px-6 xl:px-20">
         <Link href="/" aria-label="Savings Tracker home">
-          {/* small logo on mobile, full logo from tablet */}
           <Image
             src="/images/logo-small.svg"
             alt=""

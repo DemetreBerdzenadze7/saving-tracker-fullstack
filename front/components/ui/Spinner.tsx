@@ -1,4 +1,3 @@
-// small spinning circle for buttons while a request is running
 export default function Spinner() {
   return (
     <span

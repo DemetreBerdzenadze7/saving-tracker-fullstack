@@ -42,7 +42,6 @@ export default function FormField({
           id={name}
           name={name}
           type={type}
-          // number inputs also accept cents
           step={type === "number" ? "0.01" : undefined}
           placeholder={placeholder}
           autoComplete={autoComplete}

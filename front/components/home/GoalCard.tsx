@@ -20,7 +20,6 @@ export default function GoalCard({
 
   const percent = getGoalPercent(goal);
   const isComplete = savedAmount >= targetAmount;
-  // only a goal in progress can be orange
   const isOrange = highlighted && percent > 0 && !isComplete;
 
   let percentColor = "text-primary";

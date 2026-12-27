@@ -1,4 +1,3 @@
-// same shape as the goal from the backend (GET /api/goals)
 export type Goal = {
   _id: string;
   name: string;
@@ -8,7 +7,6 @@ export type Goal = {
   createdAt: string;
 };
 
-// same shape as the deposit from the backend (GET /api/deposits)
 export type Deposit = {
   _id: string;
   amount: number;
@@ -17,7 +15,6 @@ export type Deposit = {
   createdAt: string;
 };
 
-// one bar in the chart
 export type MonthlyDeposit = {
   month: string;
   amount: number;

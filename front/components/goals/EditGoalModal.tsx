@@ -20,11 +20,9 @@ type EditGoalModalProps = {
 };
 
 export default function EditGoalModal({ goal, onClose }: EditGoalModalProps) {
-  // the form starts with the current data of the goal
   const [formData, setFormData] = useState({
     name: goal.name,
     targetAmount: String(goal.targetAmount),
-    // "2026-06-01T00:00:00.000Z" -> "2026-06-01", the date input needs this format
     deadline: goal.deadline ? goal.deadline.slice(0, 10) : "",
   });
   const { error, setError } = useError();

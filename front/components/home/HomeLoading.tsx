@@ -1,6 +1,5 @@
 import Spinner from "@/components/ui/Spinner";
 
-// shown while the goals and deposits are loading
 export default function HomeLoading() {
   return (
     <main
