@@ -9,6 +9,7 @@ import {
   sortGoals,
 } from "@/lib/goal";
 import type { Goal } from "@/types/goal";
+import EmptyGoals from "./EmptyGoals";
 import GoalCard from "./GoalCard";
 
 type GoalsSectionProps = {
@@ -58,6 +59,8 @@ export default function GoalsSection({ goals }: GoalsSectionProps) {
           />
         </div>
       </div>
+
+      {goals.length === 0 && <EmptyGoals />}
 
       {goals.length > 0 && visibleGoals.length === 0 && (
         <p className="py-10 text-center text-body font-medium text-muted">

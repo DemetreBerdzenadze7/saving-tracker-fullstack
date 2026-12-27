@@ -4,7 +4,13 @@ import { useState } from "react";
 import IconButton from "@/components/ui/IconButton";
 import NewGoalModal from "./NewGoalModal";
 
-export default function NewGoalButton() {
+type NewGoalButtonProps = {
+  label?: string;
+};
+
+export default function NewGoalButton({
+  label = "New goal",
+}: NewGoalButtonProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -14,7 +20,7 @@ export default function NewGoalButton() {
         variant="primary"
         onClick={() => setIsOpen(true)}
       >
-        New goal
+        {label}
       </IconButton>
 
       {isOpen && <NewGoalModal onClose={() => setIsOpen(false)} />}
