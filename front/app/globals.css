@@ -75,6 +75,11 @@ html {
   color-scheme: dark;
 }
 
+/* the page does not scroll behind an open modal */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 body {
   background: var(--color-background);
   color: var(--color-foreground);

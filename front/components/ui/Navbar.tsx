@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import IconButton from "./IconButton";
+import NewGoalButton from "@/components/goals/NewGoalButton";
 
 export default function Navbar() {
   return (
@@ -24,9 +24,7 @@ export default function Navbar() {
           />
         </Link>
 
-        <IconButton icon="/images/icon-plus.svg" variant="primary">
-          New goal
-        </IconButton>
+        <NewGoalButton />
       </div>
     </header>
   );

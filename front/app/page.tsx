@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import HomeContent from "@/components/home/HomeContent";
+import HomeLoading from "@/components/home/HomeLoading";
 import Navbar from "@/components/ui/Navbar";
 import { getServerSession } from "next-auth";
 import { option } from "./api/auth/[...nextauth]/option";
@@ -32,14 +34,21 @@ async function getDeposits(): Promise<Deposit[]> {
   return response.data;
 }
 
-export default async function HomePage() {
+// waits for the data, so it must be inside <Suspense>
+async function HomeData() {
   const goals = await getGoals();
   const deposits = await getDeposits();
 
+  return <HomeContent goals={goals} deposits={deposits} />;
+}
+
+export default function HomePage() {
   return (
     <>
       <Navbar />
-      <HomeContent goals={goals} deposits={deposits} />
+      <Suspense fallback={<HomeLoading />}>
+        <HomeData />
+      </Suspense>
     </>
   );
 }
