@@ -60,8 +60,16 @@ test("goal form is checked before sending", async ({ page }) => {
 
   await getField(page, "Goal name").fill("Bike");
   await getField(page, "Target amount").fill("1000");
+  await getField(page, "Deadline (optional)").press("0");
+  await getField(page, "Deadline (optional)").press("6");
   await page.getByRole("button", { name: "Create goal" }).click();
-  await expect(page.getByRole("heading", { name: "Bike" })).toBeVisible();
+  await expect(getText(page, "Please enter a valid date!")).toBeVisible();
+  expect(requests).toBe(0);
+
+  await getField(page, "Deadline (optional)").fill("2030-06-01");
+  await expect(getText(page, "Please enter a valid date!")).toBeHidden();
+  await page.getByRole("button", { name: "Create goal" }).click();
+  await expect(getText(page, "Due 1 Jun 2030")).toBeVisible();
 });
 
 test("user can delete a goal", async ({ page }) => {

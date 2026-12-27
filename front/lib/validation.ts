@@ -50,3 +50,14 @@ export const depositAmountRules = {
   min: { value: 0.01, message: "Amount must be greater than 0!" },
   pattern: AMOUNT_PATTERN,
 };
+
+const DATE_MESSAGE = "Please enter a valid date!";
+
+export const deadlineRules = {
+  min: { value: "2000-01-01", message: DATE_MESSAGE },
+  validate: () => {
+    const input = document.querySelector<HTMLInputElement>("#deadline");
+
+    return !input?.validity.badInput || DATE_MESSAGE;
+  },
+};

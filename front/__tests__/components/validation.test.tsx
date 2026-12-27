@@ -116,6 +116,9 @@ describe("form validation", () => {
     await fill("Target amount", "10.555");
     expectError("Target amount", "Use a number with up to 2 decimals!");
 
+    await fill("Deadline (optional)", "0027-06-01");
+    expectError("Deadline (optional)", "Please enter a valid date!");
+
     expect(post).not.toHaveBeenCalled();
   });
 

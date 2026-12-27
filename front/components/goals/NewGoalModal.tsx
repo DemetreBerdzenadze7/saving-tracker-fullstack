@@ -7,7 +7,11 @@ import Modal from "@/components/ui/Modal";
 import ModalActions from "@/components/ui/ModalActions";
 import useError, { getErrorMessage } from "@/lib/error";
 import useLoading from "@/lib/loading";
-import { goalNameRules, targetAmountRules } from "@/lib/validation";
+import {
+  deadlineRules,
+  goalNameRules,
+  targetAmountRules,
+} from "@/lib/validation";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import axios from "axios";
@@ -77,7 +81,8 @@ export default function NewGoalModal({ onClose }: NewGoalModalProps) {
           <DateField
             label="Deadline (optional)"
             isEmpty={!deadline}
-            {...register("deadline")}
+            error={errors.deadline?.message}
+            {...register("deadline", deadlineRules)}
           />
         </div>
 
