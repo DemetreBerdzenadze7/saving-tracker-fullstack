@@ -10,7 +10,9 @@ export default function ForgotPasswordPage() {
   return (
     <AuthLayout
       title="Forgot your password?"
-      subtitle="Enter your email address and we'll send you a code to reset it."
+      subtitle={
+        "Enter your email address and we'll send\nyou a code to reset it."
+      }
       quote={
         "A budget is telling your\nmoney where to go instead of wondering where it went."
       }

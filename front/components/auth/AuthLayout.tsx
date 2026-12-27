@@ -29,7 +29,7 @@ export default function AuthLayout({
           className={`flex flex-col ${divider ? "mt-2 gap-2 border-b border-field pb-8" : "gap-4"}`}
         >
           <h1 className="text-heading font-bold">{title}</h1>
-          <p className="max-w-75 text-body font-medium text-muted">
+          <p className="text-body font-medium whitespace-pre-line text-muted">
             {subtitle}
           </p>
         </header>
