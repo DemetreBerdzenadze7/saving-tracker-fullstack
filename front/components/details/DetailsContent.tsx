@@ -21,7 +21,7 @@ export default function DetailsContent({
       <div className="grid gap-8 tablet:gap-12 desktop:grid-cols-[839fr_393fr] desktop:items-start">
         <div className="flex min-w-0 flex-col gap-6">
           <GoalProgress goal={goal} />
-          <AddDepositForm />
+          <AddDepositForm goalId={goal._id} />
         </div>
         <DepositHistory deposits={deposits} />
       </div>

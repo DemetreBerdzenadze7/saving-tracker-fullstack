@@ -1,21 +1,53 @@
 "use client";
 
+import axios from "axios";
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import FormField from "@/components/auth/FormField";
+import Spinner from "@/components/ui/Spinner";
+import useError, { getErrorMessage } from "@/lib/error";
+import useLoading from "@/lib/loading";
 
-export default function AddDepositForm() {
+const API = process.env.NEXT_PUBLIC_API_URL;
+
+type AddDepositFormProps = {
+  goalId: string;
+};
+
+export default function AddDepositForm({ goalId }: AddDepositFormProps) {
   const [formData, setFormData] = useState({
     amount: "",
     note: "",
   });
+  const { error, setError } = useError();
+  const { loading, setLoading } = useLoading();
+  const router = useRouter();
+  const { data: session } = useSession();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // TODO: add deposit logic
+    setError("");
+    setLoading(true);
+
+    try {
+      await axios.post(
+        `${API}/deposits/${goalId}`,
+        { amount: formData.amount, note: formData.note },
+        { headers: { Authorization: `Bearer ${session?.accessToken}` } },
+      );
+
+      setFormData({ amount: "", note: "" });
+      router.refresh();
+    } catch (error) {
+      setError(getErrorMessage(error));
+    }
+
+    setLoading(false);
   };
 
   return (
@@ -46,11 +78,19 @@ export default function AddDepositForm() {
           />
         </div>
 
+        {error && (
+          <p role="alert" className="text-body font-medium text-error">
+            {error}
+          </p>
+        )}
+
         <button
           type="submit"
+          disabled={loading}
           className="flex h-12 w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-primary px-5 text-body font-medium text-background transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground disabled:cursor-wait disabled:opacity-70"
         >
-          Add funds
+          {loading && <Spinner />}
+          {loading ? "Adding..." : "Add funds"}
         </button>
       </form>
     </section>
