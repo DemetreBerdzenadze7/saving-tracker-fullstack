@@ -1,28 +1,24 @@
 import Image from "next/image";
 
-type FormFieldProps = {
+type FormFieldProps = React.ComponentProps<"input"> & {
   label: string;
   name: string;
-  type?: string;
-  autoComplete?: string;
   hint?: string;
-  placeholder?: string;
   icon?: string;
-  value: string;
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  error?: string;
 };
 
 export default function FormField({
   label,
   name,
   type = "text",
-  autoComplete,
   hint,
-  placeholder,
   icon,
-  value,
-  onChange,
+  error,
+  ...inputProps
 }: FormFieldProps) {
+  const message = error || hint;
+
   return (
     <div className="flex flex-col gap-2.5">
       <label htmlFor={name} className="text-body font-medium">
@@ -39,23 +35,24 @@ export default function FormField({
           />
         )}
         <input
+          {...inputProps}
           id={name}
           name={name}
           type={type}
           step={type === "number" ? "0.01" : undefined}
-          placeholder={placeholder}
-          autoComplete={autoComplete}
-          value={value}
-          onChange={onChange}
-          className={`h-field w-full [appearance:textfield] rounded-field border border-field-border bg-field pr-4 text-body font-medium outline-none placeholder:text-muted focus:border-primary [&::-webkit-inner-spin-button]:appearance-none ${
+          className={`h-field w-full [appearance:textfield] rounded-field border bg-field pr-4 text-body font-medium outline-none placeholder:text-muted [&::-webkit-inner-spin-button]:appearance-none ${
             icon ? "pl-12" : "pl-4"
-          }`}
-          aria-describedby={hint ? `${name}-hint` : undefined}
+          } ${error ? "border-error" : "border-field-border focus:border-primary"}`}
+          aria-invalid={Boolean(error)}
+          aria-describedby={message ? `${name}-message` : undefined}
         />
       </div>
-      {hint && (
-        <p id={`${name}-hint`} className="text-small font-medium text-muted">
-          {hint}
+      {message && (
+        <p
+          id={`${name}-message`}
+          className={`text-small font-medium ${error ? "text-error" : "text-muted"}`}
+        >
+          {message}
         </p>
       )}
     </div>
