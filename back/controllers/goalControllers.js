@@ -1,0 +1,84 @@
+import Goal from "../models/goalModel.js";
+import Deposit from "../models/depositModel.js";
+
+const goalNotFound = (res) => {
+  res.status(404).json({ message: "Goal not found!" });
+};
+
+const getGoals = async (req, res) => {
+  const goals = await Goal.find({ userId: req.user.id });
+
+  res.json(goals);
+};
+
+const getOneGoal = async (req, res) => {
+  const { id } = req.params;
+
+  const goal = await Goal.findOne({ _id: id, userId: req.user.id });
+
+  if (!goal) return goalNotFound(res);
+
+  res.json(goal);
+};
+
+const createGoals = async (req, res) => {
+  const { name, targetAmount, deadline } = req.body;
+
+  if (!name || !name.trim() || !targetAmount)
+    return res
+      .status(400)
+      .json({ message: "Please fill all required inputs!" });
+
+  if (targetAmount < 1)
+    return res
+      .status(400)
+      .json({ message: "Target amount must be at least 1!" });
+
+  const newGoal = await Goal.create({
+    name,
+    targetAmount,
+    deadline,
+    userId: req.user.id,
+  });
+
+  res.status(201).json({ newGoal, message: "Goal created!" });
+};
+
+const updateGoal = async (req, res) => {
+  const { name, targetAmount, deadline } = req.body;
+  const { id } = req.params;
+
+  if (!name || !name.trim() || !targetAmount)
+    return res
+      .status(400)
+      .json({ message: "Please fill all required inputs!" });
+
+  if (targetAmount < 1)
+    return res
+      .status(400)
+      .json({ message: "Target amount must be at least 1!" });
+
+  const goal = await Goal.findOneAndUpdate(
+    { _id: id, userId: req.user.id },
+    { name, targetAmount, deadline },
+    { returnDocument: "after", runValidators: true },
+  );
+
+  if (!goal) return goalNotFound(res);
+
+  res.json({ goal, message: "Goal updated!" });
+};
+
+const deleteGoal = async (req, res) => {
+  const { id } = req.params;
+
+  const goal = await Goal.findOneAndDelete({ _id: id, userId: req.user.id });
+
+  if (!goal) return goalNotFound(res);
+
+  await Deposit.deleteMany({ goalId: id });
+
+  res.json({ message: "Goal deleted!" });
+};
+
+export { getGoals, getOneGoal, createGoals, updateGoal, deleteGoal };
