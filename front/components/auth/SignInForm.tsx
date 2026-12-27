@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useForm } from "react-hook-form";
 import FormField from "./FormField";
 import SubmitButton from "./SubmitButton";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import useError from "@/lib/error";
 import useLoading from "@/lib/loading";
+import { emailRules, passwordRules } from "@/lib/validation";
 
 interface UserCredentials {
   email: string;
@@ -15,23 +16,19 @@ interface UserCredentials {
 }
 
 export default function SignInForm() {
-  const [user, setUser] = useState<UserCredentials>({
-    email: "",
-    password: "",
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<UserCredentials>({
+    defaultValues: { email: "", password: "" },
   });
 
   const { error, setError } = useError();
   const { loading, setLoading } = useLoading();
   const router = useRouter();
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-
-    setUser({ ...user, [name]: value });
-  };
-
-  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const onSubmit = async (user: UserCredentials) => {
     setError("");
     setLoading(true);
 
@@ -51,24 +48,26 @@ export default function SignInForm() {
   };
 
   return (
-    <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
+    <form
+      className="flex flex-col gap-5"
+      onSubmit={handleSubmit(onSubmit)}
+      noValidate
+    >
       <FormField
         label="Email address"
-        name="email"
         type="email"
-        value={user.email}
-        onChange={handleChange}
         autoComplete="email"
+        error={errors.email?.message}
+        {...register("email", emailRules)}
       />
 
       <div className="flex flex-col gap-3">
         <FormField
           label="Password"
-          name="password"
           type="password"
-          value={user.password}
-          onChange={handleChange}
           autoComplete="current-password"
+          error={errors.password?.message}
+          {...register("password", passwordRules)}
         />
         <Link
           href="/forgot-password"

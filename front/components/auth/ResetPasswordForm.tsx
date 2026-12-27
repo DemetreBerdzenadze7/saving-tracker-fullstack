@@ -1,21 +1,31 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useForm } from "react-hook-form";
 import FormField from "./FormField";
 import SubmitButton from "./SubmitButton";
 import useLoading from "@/lib/loading";
 import useError, { getErrorMessage } from "@/lib/error";
+import { newPasswordRules, otpCodeRules } from "@/lib/validation";
 import { useRouter, useSearchParams } from "next/navigation";
 import axios from "axios";
+
+interface ResetPasswordData {
+  otpCode: string;
+  newPassword: string;
+  confirmPassword: string;
+}
 
 const API = process.env.NEXT_PUBLIC_API_URL;
 
 export default function ResetPasswordForm() {
-  const [formData, setFormData] = useState({
-    otpCode: "",
-    newPassword: "",
-    confirmPassword: "",
+  const {
+    register,
+    handleSubmit,
+    getValues,
+    formState: { errors },
+  } = useForm<ResetPasswordData>({
+    defaultValues: { otpCode: "", newPassword: "", confirmPassword: "" },
   });
   const searchParams = useSearchParams();
   const email = searchParams.get("email");
@@ -23,16 +33,11 @@ export default function ResetPasswordForm() {
   const { error, setError } = useError();
   const router = useRouter();
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const onSubmit = async ({ otpCode, newPassword }: ResetPasswordData) => {
     setError("");
 
-    if (formData.newPassword !== formData.confirmPassword) {
-      setError("Passwords do not match!");
+    if (!email) {
+      setError("Please request a new reset code first!");
       return;
     }
 
@@ -41,8 +46,8 @@ export default function ResetPasswordForm() {
     try {
       await axios.post(`${API}/users/reset-password`, {
         email,
-        otpCode: formData.otpCode,
-        newPassword: formData.newPassword,
+        otpCode,
+        newPassword,
       });
 
       router.push("/sign-in");
@@ -53,30 +58,38 @@ export default function ResetPasswordForm() {
   };
 
   return (
-    <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
+    <form
+      className="flex flex-col gap-5"
+      onSubmit={handleSubmit(onSubmit)}
+      noValidate
+    >
       <FormField
         label="Reset code"
-        name="otpCode"
-        value={formData.otpCode}
-        onChange={handleChange}
         autoComplete="one-time-code"
+        inputMode="numeric"
+        error={errors.otpCode?.message}
+        {...register("otpCode", otpCodeRules)}
       />
       <FormField
         label="New password"
-        name="newPassword"
         type="password"
-        value={formData.newPassword}
-        onChange={handleChange}
         autoComplete="new-password"
         hint="At least 6 characters"
+        error={errors.newPassword?.message}
+        {...register("newPassword", {
+          ...newPasswordRules,
+          deps: "confirmPassword",
+        })}
       />
       <FormField
         label="Confirm new password"
-        name="confirmPassword"
         type="password"
-        value={formData.confirmPassword}
-        onChange={handleChange}
         autoComplete="new-password"
+        error={errors.confirmPassword?.message}
+        {...register("confirmPassword", {
+          validate: (value) =>
+            value === getValues("newPassword") || "Passwords do not match!",
+        })}
       />
 
       {error && (

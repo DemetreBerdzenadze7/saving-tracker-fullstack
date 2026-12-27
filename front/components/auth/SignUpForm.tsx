@@ -3,11 +3,12 @@
 import Link from "next/link";
 import FormField from "./FormField";
 import SubmitButton from "./SubmitButton";
-import { useState } from "react";
+import { useForm } from "react-hook-form";
 import axios from "axios";
 import { signIn } from "next-auth/react";
 import useError, { getErrorMessage } from "@/lib/error";
 import useLoading from "@/lib/loading";
+import { emailRules, nameRules, newPasswordRules } from "@/lib/validation";
 
 interface NewUser {
   name: string;
@@ -18,32 +19,23 @@ interface NewUser {
 const API = process.env.NEXT_PUBLIC_API_URL;
 
 export default function SignUpForm() {
-  const [newUser, setNewUser] = useState<NewUser>({
-    name: "",
-    email: "",
-    password: "",
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<NewUser>({
+    defaultValues: { name: "", email: "", password: "" },
   });
 
   const { error, setError } = useError();
   const { loading, setLoading } = useLoading();
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-
-    setNewUser({ ...newUser, [name]: value });
-  };
-
-  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const onSubmit = async (newUser: NewUser) => {
     setError("");
     setLoading(true);
 
     try {
-      await axios.post(`${API}/users/sign-up`, {
-        name: newUser.name,
-        email: newUser.email,
-        password: newUser.password,
-      });
+      await axios.post(`${API}/users/sign-up`, newUser);
 
       await signIn("credentials", {
         email: newUser.email,
@@ -57,29 +49,30 @@ export default function SignUpForm() {
   };
 
   return (
-    <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
+    <form
+      className="flex flex-col gap-5"
+      onSubmit={handleSubmit(onSubmit)}
+      noValidate
+    >
       <FormField
         label="Full name"
-        name="name"
         autoComplete="name"
-        value={newUser.name}
-        onChange={handleChange}
+        error={errors.name?.message}
+        {...register("name", nameRules)}
       />
       <FormField
         label="Email address"
-        name="email"
         type="email"
-        value={newUser.email}
-        onChange={handleChange}
         autoComplete="email"
+        error={errors.email?.message}
+        {...register("email", emailRules)}
       />
       <FormField
         label="Password"
-        name="password"
         type="password"
-        value={newUser.password}
-        onChange={handleChange}
         autoComplete="new-password"
+        error={errors.password?.message}
+        {...register("password", newPasswordRules)}
       />
 
       {error && (

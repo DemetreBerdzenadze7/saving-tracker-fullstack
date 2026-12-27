@@ -160,9 +160,9 @@ describe("ResetPasswordForm", () => {
     const post = vi.spyOn(axios, "post");
     await submit("another123");
 
-    expect(screen.getByRole("alert")).toHaveTextContent(
-      "Passwords do not match!",
-    );
+    expect(
+      screen.getByLabelText("Confirm new password"),
+    ).toHaveAccessibleDescription("Passwords do not match!");
     expect(post).not.toHaveBeenCalled();
   });
 
