@@ -1,15 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useForm, useWatch } from "react-hook-form";
 import FormField from "@/components/auth/FormField";
 import DateField from "@/components/ui/DateField";
 import Modal from "@/components/ui/Modal";
 import ModalActions from "@/components/ui/ModalActions";
 import useError, { getErrorMessage } from "@/lib/error";
 import useLoading from "@/lib/loading";
+import { goalNameRules, targetAmountRules } from "@/lib/validation";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import axios from "axios";
+import type { GoalFormData } from "@/types/goal";
 
 type NewGoalModalProps = {
   onClose: () => void;
@@ -18,35 +20,28 @@ type NewGoalModalProps = {
 const API = process.env.NEXT_PUBLIC_API_URL;
 
 export default function NewGoalModal({ onClose }: NewGoalModalProps) {
-  const [formData, setFormData] = useState({
-    name: "",
-    targetAmount: "",
-    deadline: "",
+  const {
+    register,
+    handleSubmit,
+    control,
+    formState: { errors },
+  } = useForm<GoalFormData>({
+    defaultValues: { name: "", targetAmount: "", deadline: "" },
   });
+  const deadline = useWatch({ control, name: "deadline" });
   const { error, setError } = useError();
   const { loading, setLoading } = useLoading();
   const router = useRouter();
   const { data: session } = useSession();
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const onSubmit = async (formData: GoalFormData) => {
     setError("");
     setLoading(true);
 
     try {
-      await axios.post(
-        `${API}/goals`,
-        {
-          name: formData.name,
-          targetAmount: formData.targetAmount,
-          deadline: formData.deadline,
-        },
-        { headers: { Authorization: `Bearer ${session?.accessToken}` } },
-      );
+      await axios.post(`${API}/goals`, formData, {
+        headers: { Authorization: `Bearer ${session?.accessToken}` },
+      });
 
       router.refresh();
       onClose();
@@ -58,30 +53,31 @@ export default function NewGoalModal({ onClose }: NewGoalModalProps) {
 
   return (
     <Modal title="New goal" onClose={onClose}>
-      <form className="flex flex-col gap-6" onSubmit={handleSubmit}>
+      <form
+        className="flex flex-col gap-6"
+        onSubmit={handleSubmit(onSubmit)}
+        noValidate
+      >
         <div className="flex flex-col gap-5">
           <FormField
             label="Goal name"
-            name="name"
             placeholder="e.g. MacBook Pro M4"
             autoComplete="off"
-            value={formData.name}
-            onChange={handleChange}
+            error={errors.name?.message}
+            {...register("name", goalNameRules)}
           />
           <FormField
             label="Target amount"
-            name="targetAmount"
             type="number"
             placeholder="0.00"
             icon="/images/icon-dollar.svg"
-            value={formData.targetAmount}
-            onChange={handleChange}
+            error={errors.targetAmount?.message}
+            {...register("targetAmount", targetAmountRules)}
           />
           <DateField
             label="Deadline (optional)"
-            name="deadline"
-            value={formData.deadline}
-            onChange={handleChange}
+            isEmpty={!deadline}
+            {...register("deadline")}
           />
         </div>
 

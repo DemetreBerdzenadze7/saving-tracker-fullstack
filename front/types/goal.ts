@@ -19,3 +19,9 @@ export type MonthlyDeposit = {
   month: string;
   amount: number;
 };
+
+export type GoalFormData = {
+  name: string;
+  targetAmount: string;
+  deadline: string;
+};
