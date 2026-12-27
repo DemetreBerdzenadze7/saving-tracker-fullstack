@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import LogOutButton from "@/components/auth/LogOutButton";
 import NewGoalButton from "@/components/goals/NewGoalButton";
 
 export default function Navbar() {
@@ -23,7 +24,10 @@ export default function Navbar() {
           />
         </Link>
 
-        <NewGoalButton />
+        <div className="flex items-center gap-1 tablet:gap-2">
+          <LogOutButton />
+          <NewGoalButton />
+        </div>
       </div>
     </header>
   );
