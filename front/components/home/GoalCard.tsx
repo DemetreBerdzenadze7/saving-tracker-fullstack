@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ProgressBar from "@/components/ui/ProgressBar";
 import { formatDate, formatMoney } from "@/lib/format";
+import { getGoalPercent } from "@/lib/goal";
 import type { Goal } from "@/types/goal";
 
 type GoalCardProps = {
@@ -17,7 +18,7 @@ export default function GoalCard({
 }: GoalCardProps) {
   const { _id, name, targetAmount, savedAmount, deadline } = goal;
 
-  const percent = Math.min(Math.round((savedAmount / targetAmount) * 100), 100);
+  const percent = getGoalPercent(goal);
   const isComplete = savedAmount >= targetAmount;
   // only a goal in progress can be orange
   const isOrange = highlighted && percent > 0 && !isComplete;

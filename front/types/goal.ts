@@ -5,6 +5,7 @@ export type Goal = {
   targetAmount: number;
   savedAmount: number;
   deadline?: string;
+  createdAt: string;
 };
 
 // same shape as the deposit from the backend (GET /api/deposits)
