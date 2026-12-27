@@ -14,14 +14,18 @@ export default function Modal({ title, onClose, children }: ModalProps) {
 
   // <dialog> closes with Esc and keeps the focus inside by itself
   useEffect(() => {
-    dialogRef.current?.showModal();
+    const dialog = dialogRef.current;
+    dialog?.showModal();
+
+    // also close it when the user leaves the page with an open modal
+    return () => dialog?.close();
   }, []);
 
   return (
     <dialog
       ref={dialogRef}
       aria-labelledby="modal-title"
-      onClose={onClose}
+      onClose={(e) => !e.currentTarget.open && onClose()}
       // a click on the dialog itself is a click on the dark background
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
       className="m-auto w-[calc(100%-2rem)] max-w-170 rounded-card border border-border bg-surface text-foreground backdrop:bg-background/80"

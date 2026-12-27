@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import DeleteGoalButton from "@/components/goals/DeleteGoalButton";
 import EditGoalButton from "@/components/goals/EditGoalButton";
 import { formatDate } from "@/lib/format";
 import type { Goal } from "@/types/goal";
@@ -30,9 +31,10 @@ export default function GoalHeader({ goal }: GoalHeaderProps) {
 
         <div className="flex tablet:gap-2">
           <EditGoalButton goal={goal} className={actionStyles} />
-          <button type="button" className={`${actionStyles} text-error`}>
-            Delete goal
-          </button>
+          <DeleteGoalButton
+            goal={goal}
+            className={`${actionStyles} text-error`}
+          />
         </div>
       </div>
 

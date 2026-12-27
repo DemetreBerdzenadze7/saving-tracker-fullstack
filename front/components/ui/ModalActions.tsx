@@ -3,6 +3,7 @@ import Spinner from "./Spinner";
 type ModalActionsProps = {
   children: React.ReactNode;
   loading?: boolean;
+  danger?: boolean;
   onCancel: () => void;
 };
 
@@ -13,6 +14,7 @@ const buttonStyles =
 export default function ModalActions({
   children,
   loading = false,
+  danger = false,
   onCancel,
 }: ModalActionsProps) {
   return (
@@ -27,7 +29,7 @@ export default function ModalActions({
       <button
         type="submit"
         disabled={loading}
-        className={`${buttonStyles} bg-primary text-background`}
+        className={`${buttonStyles} text-background ${danger ? "bg-error" : "bg-primary"}`}
       >
         {loading && <Spinner />}
         {children}
