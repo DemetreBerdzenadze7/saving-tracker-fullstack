@@ -6,6 +6,7 @@ type AuthLayoutProps = {
   subtitle: string;
   quote: string;
   author: string;
+  divider?: boolean;
   children: React.ReactNode;
 };
 
@@ -14,6 +15,7 @@ export default function AuthLayout({
   subtitle,
   quote,
   author,
+  divider = false,
   children,
 }: AuthLayoutProps) {
   return (
@@ -23,7 +25,9 @@ export default function AuthLayout({
       <section className="flex w-full max-w-160 min-w-0 flex-col gap-8 desktop:basis-160 desktop:justify-center">
         <Logo />
 
-        <header className="flex flex-col gap-4">
+        <header
+          className={`flex flex-col ${divider ? "mt-2 gap-2 border-b border-field pb-8" : "gap-4"}`}
+        >
           <h1 className="text-heading font-bold">{title}</h1>
           <p className="text-body font-medium text-muted">{subtitle}</p>
         </header>

@@ -15,6 +15,7 @@ const bricolage = Bricolage_Grotesque({
 export const metadata: Metadata = {
   title: "Savings Tracker",
   description: "Track your savings goals",
+  icons: "/images/favicon-32x32.png",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
