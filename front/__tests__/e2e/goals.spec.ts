@@ -46,6 +46,24 @@ test("user can edit a goal", async ({ page }) => {
   await expect(getText(page, "$2,000.00 remaining")).toBeVisible();
 });
 
+test("goal form is checked before sending", async ({ page }) => {
+  let requests = 0;
+  page.on("request", (request) => {
+    if (request.url().endsWith("/api/goals")) requests++;
+  });
+
+  await page.getByRole("button", { name: "New goal" }).click();
+  await page.getByRole("button", { name: "Create goal" }).click();
+  await expect(getText(page, "Please enter a goal name!")).toBeVisible();
+  await expect(getText(page, "Please enter a target amount!")).toBeVisible();
+  expect(requests).toBe(0);
+
+  await getField(page, "Goal name").fill("Bike");
+  await getField(page, "Target amount").fill("1000");
+  await page.getByRole("button", { name: "Create goal" }).click();
+  await expect(page.getByRole("heading", { name: "Bike" })).toBeVisible();
+});
+
 test("user can delete a goal", async ({ page }) => {
   await createGoal(page, "Bike", "1000");
   await openGoal(page, "Bike");
