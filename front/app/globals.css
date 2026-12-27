@@ -9,9 +9,14 @@
   --color-field-border: #676767;
   --color-foreground: #ffffff;
   --color-muted: #b7b7b7;
+  --color-subtle: #898a8b;
   --color-primary: #ff5722;
   --color-primary-dark: #b92b09;
+  --color-primary-darker: #903014;
+  --color-success: #4ade80;
+  --color-success-dark: #1a3d2b;
   --color-error: #ef4444;
+  --color-border: #3c3b40;
   --color-border-light: rgb(255 255 255 / 0.3);
 
   /* fonts */
@@ -25,6 +30,9 @@
   --text-display-sm: 3rem;
   --text-display-sm--line-height: 1;
   --text-display-sm--letter-spacing: -1.5px;
+  --text-display-xs: 2.75rem;
+  --text-display-xs--line-height: 1;
+  --text-display-xs--letter-spacing: -2px;
   --text-heading: 2rem;
   --text-heading--line-height: 1.2;
   --text-logo: 1.5rem;
@@ -39,6 +47,8 @@
   --text-small: 0.875rem;
   --text-small--line-height: 1.4;
   --text-small--letter-spacing: -0.3px;
+  --text-tiny: 0.6875rem;
+  --text-tiny--line-height: 1.2;
 
   /* radius */
   --radius-field: 0.5rem;
@@ -50,6 +60,15 @@
   /* breakpoints: mobile = base styles, then tablet and desktop */
   --breakpoint-tablet: 48rem;
   --breakpoint-desktop: 64rem;
+}
+
+/* diagonal lines on the progress bar */
+@utility bg-stripes {
+  background-image: repeating-linear-gradient(
+    120deg,
+    rgb(16 16 16 / 0.1) 0 2px,
+    transparent 2px 7.5px
+  );
 }
 
 html {
