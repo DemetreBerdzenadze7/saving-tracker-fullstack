@@ -3,45 +3,46 @@
 import axios from "axios";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useForm } from "react-hook-form";
 import FormField from "@/components/auth/FormField";
 import Spinner from "@/components/ui/Spinner";
 import useError, { getErrorMessage } from "@/lib/error";
 import useLoading from "@/lib/loading";
+import { depositAmountRules } from "@/lib/validation";
 
 const API = process.env.NEXT_PUBLIC_API_URL;
+
+type DepositFormData = {
+  amount: string;
+  note: string;
+};
 
 type AddDepositFormProps = {
   goalId: string;
 };
 
 export default function AddDepositForm({ goalId }: AddDepositFormProps) {
-  const [formData, setFormData] = useState({
-    amount: "",
-    note: "",
-  });
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm<DepositFormData>({ defaultValues: { amount: "", note: "" } });
   const { error, setError } = useError();
   const { loading, setLoading } = useLoading();
   const router = useRouter();
   const { data: session } = useSession();
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const onSubmit = async (formData: DepositFormData) => {
     setError("");
     setLoading(true);
 
     try {
-      await axios.post(
-        `${API}/deposits/${goalId}`,
-        { amount: formData.amount, note: formData.note },
-        { headers: { Authorization: `Bearer ${session?.accessToken}` } },
-      );
+      await axios.post(`${API}/deposits/${goalId}`, formData, {
+        headers: { Authorization: `Bearer ${session?.accessToken}` },
+      });
 
-      setFormData({ amount: "", note: "" });
+      reset();
       router.refresh();
     } catch (error) {
       setError(getErrorMessage(error));
@@ -56,25 +57,23 @@ export default function AddDepositForm({ goalId }: AddDepositFormProps) {
 
       <form
         className="flex flex-col gap-5 tablet:gap-6"
-        onSubmit={handleSubmit}
+        onSubmit={handleSubmit(onSubmit)}
+        noValidate
       >
         <div className="flex flex-col gap-5">
           <FormField
             label="Amount"
-            name="amount"
             type="number"
             placeholder="0.00"
             icon="/images/icon-dollar.svg"
-            value={formData.amount}
-            onChange={handleChange}
+            error={errors.amount?.message}
+            {...register("amount", depositAmountRules)}
           />
           <FormField
             label="Note (optional)"
-            name="note"
             placeholder="e.g. Monthly savings"
             autoComplete="off"
-            value={formData.note}
-            onChange={handleChange}
+            {...register("note")}
           />
         </div>
 
