@@ -24,8 +24,7 @@ async function getDeposits(): Promise<Deposit[]> {
 }
 
 async function HomeData() {
-  const goals = await getGoals();
-  const deposits = await getDeposits();
+  const [goals, deposits] = await Promise.all([getGoals(), getDeposits()]);
 
   return <HomeContent goals={goals} deposits={deposits} />;
 }
