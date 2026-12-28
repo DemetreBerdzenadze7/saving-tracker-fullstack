@@ -9,8 +9,10 @@ const getSavedAmount = (deposits) =>
   deposits.reduce((sum, deposit) => sum + deposit.amount, 0);
 
 const getGoals = async (req, res) => {
-  const goals = await Goal.find({ userId: req.user.id });
-  const deposits = await Deposit.find({ userId: req.user.id });
+  const [goals, deposits] = await Promise.all([
+    Goal.find({ userId: req.user.id }),
+    Deposit.find({ userId: req.user.id }),
+  ]);
 
   const goalsWithSaved = goals.map((goal) => {
     const goalDeposits = deposits.filter(
