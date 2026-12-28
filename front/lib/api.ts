@@ -1,6 +1,7 @@
 import axios from "axios";
 import { getServerSession } from "next-auth";
 import { notFound, redirect } from "next/navigation";
+import { cache } from "react";
 import { option } from "@/app/api/auth/[...nextauth]/option";
 import type { Deposit, Goal } from "@/types/goal";
 
@@ -18,7 +19,7 @@ export async function getGoals(): Promise<Goal[]> {
   return response.data;
 }
 
-export async function getGoal(id: string): Promise<Goal> {
+export const getGoal = cache(async (id: string): Promise<Goal> => {
   const session = await getServerSession(option);
 
   if (!session) redirect("/sign-in");
@@ -38,7 +39,7 @@ export async function getGoal(id: string): Promise<Goal> {
 
     throw error;
   }
-}
+});
 
 export async function getGoalDeposits(id: string): Promise<Deposit[]> {
   const session = await getServerSession(option);
