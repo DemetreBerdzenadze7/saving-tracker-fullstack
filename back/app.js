@@ -13,6 +13,10 @@ app.use(express.json());
 
 if (process.env.NODE_ENV === "development") app.use(morgan("dev"));
 
+app.get("/api/health", (req, res) => {
+  res.json({ message: "OK" });
+});
+
 app.use("/api/users", userRoute);
 app.use("/api/goals", goalRoute);
 app.use("/api/deposits", depositRoute);
