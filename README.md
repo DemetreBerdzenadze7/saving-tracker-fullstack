@@ -4,8 +4,6 @@ A full-stack app for tracking savings goals. Create a goal, add deposits and wat
 
 **Live site:** [savings-tracker-fullstack.vercel.app](https://savings-tracker-fullstack.vercel.app)
 
-The backend runs on a free server that sleeps when nobody uses it, so the first request can take about a minute.
-
 ![Home page with savings stats, monthly deposits and goals](docs/home.png)
 
 ![Goal details page with progress, deposit form and deposit history](docs/details.png)
